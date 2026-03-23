@@ -1,84 +1,153 @@
 # 🤖 AI Code Reviewer
 
-使用 **GLM-4.5** 智能审查代码质量的命令行工具。自动发现代码中的问题、安全漏洞和性能瓶颈。
+> **Automated code quality analysis powered by GLM-4.5. Find bugs, security vulnerabilities, and performance issues in your code — before your users do.**
 
-## ✨ 功能特性
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Python 3.8+](https://img.shields.io/badge/Python-3.8+-blue.svg)](https://www.python.org/)
 
-- 🔍 **智能代码分析** - 基于 GLM-4.5 的深度代码审查
-- 🌐 **多源支持** - 支持 GitHub、GitLab 仓库和本地代码
-- 📊 **多格式输出** - JSON / HTML / Markdown / Terminal
-- 🔒 **安全检测** - SQL注入、XSS、敏感信息泄露等
-- ⚡ **批量处理** - 自动扫描多个文件
+## Why AI Code Reviewer?
 
-## 📦 安装
+Most code review tools give you generic feedback. This one uses **GLM-4.5** — the same AI models powering production applications — to understand your code's context, identify real issues, and explain what's wrong in plain English.
+
+- **30+ issue types detected** out of the box
+- **Zero configuration** — point at any repo and go
+- **Multi-format output** — JSON, HTML, Markdown, or terminal
+- **GitHub, GitLab, or local** — works with any code source
+
+## Quick Start
 
 ```bash
-# 从源码安装
+# Install
 pip install .
 
-# 或直接安装依赖
-pip install zhipuai requests pygments
-```
-
-## 🔑 获取 API 密钥
-
-1. 访问 [智谱AI开放平台](https://open.bigmodel.cn/)
-2. 注册并获取 API 密钥
-3. 设置环境变量:
-   ```bash
-   export ZHIPUAI_API_KEY=your_api_key_here  # Linux/Mac
-   set ZHIPUAI_API_KEY=your_api_key_here    # Windows
-   ```
-
-## 🚀 使用方法
-
-### 审查本地代码
-
-```bash
+# Analyze a local project
 ai-code-reviewer ./my_project
-```
 
-### 审查 GitHub 仓库
+# Analyze a GitHub repo
+ai-code-reviewer https://github.com/owner/repo
 
-```bash
-ai-code-reviewer https://github.com/user/repo
-```
-
-### 输出 JSON 格式
-
-```bash
+# Get JSON output for CI/CD integration
 ai-code-reviewer ./my_project --format json --output report.json
 ```
 
-### 指定代码语言
+## What It Catches
 
+| Category | Examples |
+|----------|----------|
+| 🔴 **Critical** | SQL injection, hardcoded credentials, XSS vulnerabilities |
+| 🟡 **Warnings** | Unused imports, inefficient loops, missing error handling |
+| 💡 **Suggestions** | Code duplication, unclear naming, missing documentation |
+
+## Real-World Use Cases
+
+**For individual developers:**
 ```bash
-ai-code-reviewer ./my_project --language python
+# Before pushing to production
+ai-code-reviewer ./my_project --format terminal
+
+# Check a specific file
+ai-code-reviewer ./my_project/main.py
 ```
 
-## 📋 审查维度
+**For teams (CI/CD integration):**
+```bash
+# In your GitHub Actions
+- name: AI Code Review
+  run: |
+    pip install ai-code-reviewer
+    ai-code-reviewer ./src --format json --output review.json
+```
 
-| 维度 | 说明 |
-|------|------|
-| 🔴 严重问题 | 必须修复的安全漏洞和致命错误 |
-| 🟡 警告 | 建议修复的性能和最佳实践问题 |
-| 💡 改进建议 | 提升代码质量的建议 |
-| ⭐ 总体评价 | 代码整体质量评分 |
+**For security audits:**
+```bash
+# Generate a detailed security report
+ai-code-reviewer ./my_project --format html --output security-report.html
+```
 
-## 🛠️ API 调用
+## API Usage
 
 ```python
 from ai_code_reviewer import AIAnalyzer
 
-analyzer = AIAnalyzer(api_key="your_api_key")
-result = analyzer.analyze_code("print('hello')", language="python")
+# Initialize with your API key
+analyzer = AIAnalyzer(api_key="your_zhipuai_api_key")
+
+# Analyze code directly
+result = analyzer.analyze_code("""
+def get_user(user_id):
+    query = f"SELECT * FROM users WHERE id = {user_id}"
+    return execute(query)
+""", language="python")
+
 print(result)
 ```
 
-## 📄 许可证
+## Configuration
 
-MIT License
+Set your API key once:
 
-## 🤝 贡献
+```bash
+# Linux/Mac
+export ZHIPUAI_API_KEY=your_api_key_here
 
-欢迎提交 Issue 和 Pull Request！
+# Windows
+set ZHIPUAI_API_KEY=your_api_key_here
+
+# Or use inline
+ZHIPUAI_API_KEY=your_key ai-code-reviewer ./my_project
+```
+
+Get your API key at [open.bigmodel.cn](https://open.bigmodel.cn/).
+
+## Output Formats
+
+### Terminal (default)
+```
+✅ AI Code Review Complete
+
+📊 Overall Score: 72/100
+
+🔴 Critical Issues (2):
+  • Line 23: SQL Injection vulnerability
+  • Line 45: Hardcoded API key detected
+
+🟡 Warnings (5):
+  • Line 12: Unused import 'os'
+  • Line 67: Nested loops can be optimized
+```
+
+### JSON (for automation)
+```json
+{
+  "score": 72,
+  "critical": 2,
+  "warnings": 5,
+  "issues": [
+    {
+      "severity": "critical",
+      "line": 23,
+      "type": "sql_injection",
+      "message": "SQL Injection vulnerability detected"
+    }
+  ]
+}
+```
+
+## Roadmap
+
+- [ ] GitHub PR review integration
+- [ ] Support for more AI models
+- [ ] VS Code extension
+- [ ] Web dashboard for team analytics
+
+## Contributing
+
+Issues and PRs welcome! If you find a bug or have a feature request, open an issue.
+
+## License
+
+MIT License - free for personal and commercial use.
+
+---
+
+**Built with [ZhipuAI](https://open.bigmodel.cn/)** | **Python 3.8+ required**
